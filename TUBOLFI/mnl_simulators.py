@@ -126,9 +126,12 @@ def reset_sa_simulator(num_alt, obs_choices, mh_steps=1, mh_steps_warm=None,
 def _sa_mtm_sweep(get_attr, beta, rows, cur, v_cur, J, m, gen, device):
     """Advance (S, N) choices by one Multiple-Try Metropolis sweep.
 
-    Draw m uniform proposals, select by softmax utility, and form a backward set
-    from the current choice plus m - 1 uniform draws. Accept using the forward /
-    backward weight-sum ratio. Return choices, utilities and mean acceptance.
+    Draw m uniform proposals and select one by softmax utility, with one uniform
+    draw per chain against the cumulative probabilities. The backward set is the
+    current choice plus the m - 1 proposals that were not selected; this is valid
+    because the proposals do not depend on the current choice. Accept using the
+    forward / backward weight-sum ratio. Return choices, utilities and mean acceptance.
+    Every random draw comes from gen, so a sweep is reproducible from the seed.
     Utility evaluation costs O(S * N * m * P); m == 1 gives independence MH.
     """
     S, N = cur.shape
@@ -138,18 +141,15 @@ def _sa_mtm_sweep(get_attr, beta, rows, cur, v_cur, J, m, gen, device):
     cand = torch.randint(0, J, (S, N, m), device=device, generator=gen)          # (S,N,m)
     v_cand = get_attr(rows_t, cand) @ beta                                       # (S,N,m)
     lse_f = torch.logsumexp(v_cand, dim=-1)                                      # (S,N)  log sum_i w(y_i)
-    pick = torch.multinomial(torch.softmax(v_cand, dim=-1).reshape(S * N, m),
-                             1, generator=gen).reshape(S, N, 1)                  # (S,N,1)
+    # Select the first try whose cumulative probability exceeds one uniform draw.
+    u_sel = torch.rand((S, N, 1), device=device, dtype=v_cand.dtype, generator=gen)
+    pick = (torch.softmax(v_cand, dim=-1).cumsum(-1) < u_sel).sum(-1, keepdim=True)   # (S,N,1)
+    pick.clamp_(max=m - 1)                  # the cumulative sum can end a rounding error below 1
     prop = cand.gather(-1, pick).squeeze(-1)                                     # (S,N)
     v_prop = v_cand.gather(-1, pick).squeeze(-1)                                 # (S,N)
 
-    # ---- backward reference set: {current} u (m-1) fresh uniform tries ----
-    if m > 1:
-        back = torch.randint(0, J, (S, N, m - 1), device=device, generator=gen)  # (S,N,m-1)
-        v_back = get_attr(rows_t, back) @ beta                                   # (S,N,m-1)
-        lse_b = torch.logsumexp(torch.cat((v_cur.unsqueeze(-1), v_back), dim=-1), dim=-1)  # (S,N)
-    else:
-        lse_b = v_cur
+    # ---- backward reference set: {current} u the (m-1) tries that were not selected ----
+    lse_b = torch.logsumexp(v_cand.scatter(-1, pick, v_cur.unsqueeze(-1)), dim=-1)    # (S,N)
 
     # ---- MTM acceptance ----
     u = torch.rand((S, N), device=device, generator=gen)

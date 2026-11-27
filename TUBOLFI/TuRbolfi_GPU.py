@@ -4,7 +4,8 @@ Layout
 ------
     1. MNL utility + choice simulators  (mnl_choice_utility, gv_simulator, the SA
        simulator, the `simulate` dispatcher)                  -> mnl_simulators.py
-    2. compute_discrepancy  - negative discrepancy between simulated and observed choices
+    2. simulated_statistics, discrepancy_from_statistics, compute_discrepancy  - negative
+       discrepancy between simulated and observed choices: simulate, then apply the weights
     3. TuRBO trust-region state + candidate generation  (TurboState, turbo_update_state,
        generate_batch)
     4. BOLFI_Estimator  - the end-to-end estimator: init GP -> BO training loop ->
@@ -70,19 +71,44 @@ def set_seed(seed):
 
 # ============================================================================
 # (2) DISCREPANCY   -  negative discrepancy between simulated and observed choices
+#
+#     simulated_statistics         simulate once and return what the discrepancy is built from
+#     discrepancy_from_statistics  turn stored statistics into the negative discrepancy
+#                                  (the only place the weight matrix global_sd enters)
+#     compute_discrepancy          the two together, for one parameter vector
 # ============================================================================
-def compute_discrepancy(beta: torch.Tensor,  sim_num: int,dis_type: str, global_sd:torch.Tensor, rgn_seed: Optional[int] = None, sequential: Optional[int]=0,simulator_fun: callable = simulate, *args, **kwargs):
-        """Return negative discrepancy using GLOBAL_GPU data/settings; larger means a better data match.
+def _utility_discrepancy(res_observed_matrix, sim_num):
+    """Utility-based discrepancy (type 5): minus the mean over persons of
+    log[(1 / sim_num) * sum_s exp(V_obs - V_sim,s)]."""
+    true_obs_utility, sim_obs_utility = _obs_sim_util(res_observed_matrix)          # (size,1), (size,sim_num)
+    utility_diff = true_obs_utility - sim_obs_utility                               # (size, sim_num)
+    discrepancy_vec = torch.logsumexp(utility_diff, dim=1) - torch.log(
+        torch.as_tensor(float(sim_num), dtype=gv.DATA_TYPE_torch, device=gv.DEVICE)
+    )
+    return -discrepancy_vec.mean()
 
-        Types: 1/nllk = frequency NLL; 2/mse = frequency squared error;
-        3/cp2 = log population-frequency L1 distance; 4/utility+frequency = NLL plus
-        utility discrepancy; 5/utility-based = utility discrepancy; 6/attribute =
-        attribute discrepancy. 5+6 and 6+5 return both components in that order.
+
+def _attribute_difference(res_chosen_matrix, ar_size):
+    """Observed minus mean simulated attribute sums over the persons, shape (param_num,)."""
+    attribute_o = gv.SCALED_ATTRIBUTE_MATRIX[ar_size, gv.OBSERVATION_MATRIX, :].sum(dim=0)   # (param_num)
+    idx = res_chosen_matrix.T
+    idx_exp = idx.unsqueeze(-1).expand(-1, -1,gv.SCALED_ATTRIBUTE_MATRIX.size(-1))
+    attribute_s = torch.gather(gv.SCALED_ATTRIBUTE_MATRIX, 1, idx_exp).sum(dim=0)     # (sim_num, K)
+    return attribute_o - attribute_s.mean(dim=0)
+
+
+def simulated_statistics(beta: torch.Tensor, sim_num: int, dis_type: str, rgn_seed: Optional[int] = None, sequential: Optional[int]=0, simulator_fun: callable = simulate):
+        """Simulate once at beta and return the statistics the discrepancy is built from, as a 1-D tensor.
+
+        Nothing here depends on the weight matrix global_sd, so the statistics of a point can be
+        stored and turned into a discrepancy later with discrepancy_from_statistics.
+        1/nllk, 2/mse, 3/cp2, 4/utility+frequency and 5/utility-based: [discrepancy], shape (1,).
+        6/attribute: the attribute difference vector (observed minus mean simulated attribute
+        sums), shape (param_num,). 5+6 and 6+5: [utility discrepancy, attribute difference
+        vector], shape (1 + param_num,).
 
         The simulator returns choices (sim_num, N) and utilities (sim_num, N, 2).
-        Attribute discrepancy uses log(norm(diff @ global_sd)); one simulation with
-        no weights uses the unlogged Euclidean norm. Types 1 and 2 require sim_num >= 2.
-        Offset the seed by sequential. Extra args/kwargs are unused.
+        Types 1 and 2 require sim_num >= 2. Offset the seed by sequential.
         """
         
         if rgn_seed is None:
@@ -146,64 +172,65 @@ def compute_discrepancy(beta: torch.Tensor,  sim_num: int,dis_type: str, global_
             discrepancy = discrepancy1 + discrepancy2
                 
         elif dis_type in ("5","utility-based"):
-            true_obs_utility, sim_obs_utility = _obs_sim_util(res_observed_matrix)          # (size,1), (size,sim_num)
-            utility_diff = true_obs_utility - sim_obs_utility                               # (size, sim_num)
-            discrepancy_vec = torch.logsumexp(utility_diff, dim=1) - torch.log(
-                torch.as_tensor(float(sim_num * J), dtype=gv.DATA_TYPE_torch, device=gv.DEVICE)
-            )
-            discrepancy = -discrepancy_vec.mean()
-            
+            discrepancy = _utility_discrepancy(res_observed_matrix, sim_num)
+
         elif dis_type in ("6","attribute"):
-            attribute_o = gv.SCALED_ATTRIBUTE_MATRIX[ar_size, gv.OBSERVATION_MATRIX, :].sum(dim=0)   # (param_num)
-            idx = res_chosen_matrix.T  
+            return _attribute_difference(res_chosen_matrix, ar_size).to(dtype=gv.DATA_TYPE_torch)
 
-            idx_exp = idx.unsqueeze(-1).expand(-1, -1,gv.SCALED_ATTRIBUTE_MATRIX.size(-1))  
-            attribute_s = torch.gather(gv.SCALED_ATTRIBUTE_MATRIX, 1, idx_exp).sum(dim=0)     # (sim_num, K)
-
-            # Weight attribute differences using global_sd.
-            if global_sd is None and sim_num>1:
-                raise ValueError("Please provide the global covariance matrix of attribute-based statistics when using attribute-based discrepancy when sim_num >1.")
-            elif global_sd is None and sim_num==1:
-                warnings.warn("When sim_num=1, the variance of attribute-based statistics is zero. Hence, unweighted Euclidean distance is used for attribute-based discrepancy.",stacklevel = 2)
-               
-                discrepancy = torch.linalg.vector_norm(attribute_o - attribute_s[0, :])
-            elif global_sd is not None:
-                diff = (attribute_o - attribute_s.mean(dim=0)) # (sim_num, K)
-                # discrepancy = torch.linalg.norm(diff@global_sd, ord=2, dim=1).log()
-                discrepancy = torch.linalg.norm(diff@global_sd, ord=2).log()
-                # discrepancy = (1/torch.linalg.norm(diff@global_sd, ord=2, dim=1).mean()-1)/(-1/2.0)  # Box-Cox transformation with lambda = -1/2
         elif dis_type in ["5+6","6+5"]:
-            true_obs_utility, sim_obs_utility = _obs_sim_util(res_observed_matrix)          # (size,1), (size,sim_num)
-            utility_diff = true_obs_utility - sim_obs_utility                               # (size, sim_num)
-            discrepancy_vec = torch.logsumexp(utility_diff, dim=1) - torch.log(
-                torch.as_tensor(float(sim_num * J), dtype=gv.DATA_TYPE_torch, device=gv.DEVICE)
-            )
-            discrepancy1 = -discrepancy_vec.mean()
-            
-            attribute_o = gv.SCALED_ATTRIBUTE_MATRIX[ar_size, gv.OBSERVATION_MATRIX, :].sum(dim=0)   # (param_num)
-            idx = res_chosen_matrix.T  
-
-            idx_exp = idx.unsqueeze(-1).expand(-1, -1,gv.SCALED_ATTRIBUTE_MATRIX.size(-1))  
-            attribute_s = torch.gather(gv.SCALED_ATTRIBUTE_MATRIX, 1, idx_exp).sum(dim=0)     # (sim_num, K)
-            if global_sd is None and sim_num>1:
-                raise ValueError("Please provide the global covariance matrix of attribute-based statistics when using attribute-based discrepancy when sim_num >1.")
-            elif global_sd is None and sim_num==1:
-                warnings.warn("When sim_num=1, the variance of attribute-based statistics is zero. Hence, unweighted Euclidean distance is used for attribute-based discrepancy.",stacklevel = 2)
-               
-                discrepancy2 = torch.linalg.vector_norm(attribute_o - attribute_s[0, :])
-            elif global_sd is not None:
-                diff = (attribute_o - attribute_s.mean(dim=0)) # (param_num,)
-                discrepancy2 = torch.linalg.norm(diff@global_sd, ord=2).log()
-                # discrepancy2 = (1/torch.linalg.norm(diff@global_sd, ord=2, dim=1).mean()-1)/(-1/2.0)  # Box-Cox transformation with lambda = -1/2
-            if dis_type== "5+6":    
-                discrepancy = torch.stack((discrepancy1,discrepancy2),dim = 0)    
-            else:
-                discrepancy = torch.stack((discrepancy2,discrepancy1),dim = 0)
+            return torch.cat((_utility_discrepancy(res_observed_matrix, sim_num).reshape(1),
+                              _attribute_difference(res_chosen_matrix, ar_size))).to(dtype=gv.DATA_TYPE_torch)
 
         else:
             raise ValueError("please indicate the discrepancy type.")
-        # the larger the better, to maximize the negative discrepancy
-        return -discrepancy.to(dtype=gv.DATA_TYPE_torch)
+        return discrepancy.reshape(1).to(dtype=gv.DATA_TYPE_torch)
+
+
+def discrepancy_from_statistics(statistics: torch.Tensor, dis_type: str, global_sd: Optional[torch.Tensor], sim_num: int):
+    """Return the negative discrepancy of stored statistics; larger means a better data match.
+
+    statistics holds one point (k,) or many points (n, k), as returned by simulated_statistics.
+    The result has a last axis of 1, or of 2 for 5+6 / 6+5 in that order. This is the only place
+    the weight matrix enters: the attribute discrepancy is log(norm(diff @ global_sd)); with no
+    weights it needs sim_num == 1 and is the unlogged Euclidean norm. For the types without an
+    attribute part the statistics are the discrepancy itself and only the sign is flipped.
+    """
+    statistics = statistics.to(dtype=gv.DATA_TYPE_torch)
+    if dis_type not in ("6", "attribute", "5+6", "6+5"):
+        return -statistics
+
+    diff = statistics if dis_type in ("6", "attribute") else statistics[..., 1:]
+    if global_sd is None and sim_num>1:
+        raise ValueError("Please provide the global covariance matrix of attribute-based statistics when using attribute-based discrepancy when sim_num >1.")
+    elif global_sd is None:
+        warnings.warn("When sim_num=1, the variance of attribute-based statistics is zero. Hence, unweighted Euclidean distance is used for attribute-based discrepancy.",stacklevel = 2)
+        attribute = torch.linalg.vector_norm(diff, dim=-1)
+    else:
+        attribute = torch.linalg.norm(diff@global_sd, ord=2, dim=-1).log()
+
+    if dis_type in ("6", "attribute"):
+        discrepancy = attribute.unsqueeze(-1)
+    elif dis_type == "5+6":
+        discrepancy = torch.stack((statistics[..., 0], attribute), dim=-1)
+    else:
+        discrepancy = torch.stack((attribute, statistics[..., 0]), dim=-1)
+    return -discrepancy
+
+
+def compute_discrepancy(beta: torch.Tensor,  sim_num: int,dis_type: str, global_sd:torch.Tensor, rgn_seed: Optional[int] = None, sequential: Optional[int]=0,simulator_fun: callable = simulate, *args, **kwargs):
+    """Return negative discrepancy using GLOBAL_GPU data/settings; larger means a better data match.
+
+    Simulate once (simulated_statistics), then apply the weights (discrepancy_from_statistics).
+    Types: 1/nllk = frequency NLL; 2/mse = frequency squared error;
+    3/cp2 = log population-frequency L1 distance; 4/utility+frequency = NLL plus
+    utility discrepancy; 5/utility-based = utility discrepancy; 6/attribute =
+    attribute discrepancy. 5+6 and 6+5 return both components in that order; the other
+    types return a scalar. Extra args/kwargs are unused.
+    """
+    statistics = simulated_statistics(beta = beta, sim_num = sim_num, dis_type = dis_type, rgn_seed = rgn_seed,
+                                      sequential = sequential, simulator_fun = simulator_fun)
+    discrepancy = discrepancy_from_statistics(statistics, dis_type, global_sd, sim_num)
+    return discrepancy if dis_type in ("5+6", "6+5") else discrepancy.squeeze(-1)
 
 
 # ============================================================================
@@ -521,12 +548,15 @@ class BOLFI_Estimator:
         self.global_sd = None
         self.train_X_int = None
         self.train_Y_int =  None
+        self.train_Z_int = None          # statistics behind train_Y_int (see simulated_statistics)
         self.max_iters = max_iters
         self.file_route = file_route
         self.train_X = None
         self.train_Y = None
+        self.train_Z = None              # statistics of every evaluated point; same rows as train_X / train_Y
         self.train_X_neat = self.train_X_int
         self.train_Y_neat = self.train_Y_int
+        self.train_Z_neat = self.train_Z_int
         self.train_X_normed = None
         self.max_cholesky_size = float("inf")
         self.betai_function =None
@@ -687,7 +717,8 @@ class BOLFI_Estimator:
         the Latin-hypercube fraction; remaining samples come from the prior.
         Normal priors use loc/scale and default bounds loc +/- 3 * scale; uniform
         priors use low/high. Explicit bounds override defaults. Store train_X_int
-        as (init_num, dim) and train_Y_int as (init_num, 1 or 2).
+        as (init_num, dim), train_Z_int (the simulated statistics of each row) and
+        train_Y_int as (init_num, 1 or 2).
         """
     
         if init_num == 0:
@@ -738,15 +769,11 @@ class BOLFI_Estimator:
 
         self.train_X_int = torch.vstack((X_space, X_prior))
 
-        # calculate discrepancy for train_X_int
-        if self.dis_type in ["5+6","6+5"]:
-            self.train_Y_int = torch.zeros((self.init_num,2),dtype=gv.DATA_TYPE_torch) 
-        else:
-            self.train_Y_int = torch.zeros((self.init_num,1),dtype=gv.DATA_TYPE_torch) 
-        
-        for row in range(self.init_num):
-            self.train_Y_int[row,:] = compute_discrepancy(beta =self.train_X_int[row].view(-1), simulator_fun = self.simulator_fun, sim_num = self.sim_num,
-                                  dis_type = self.dis_type, global_sd = self.global_sd, rgn_seed = gv.MASTER_SEED*2, sequential=row)
+        # simulate the statistics of train_X_int, then turn them into discrepancies
+        self.train_Z_int = torch.stack([simulated_statistics(beta =self.train_X_int[row].view(-1), simulator_fun = self.simulator_fun, sim_num = self.sim_num,
+                                                             dis_type = self.dis_type, rgn_seed = gv.MASTER_SEED*2, sequential=row)
+                                        for row in range(self.init_num)])
+        self.train_Y_int = discrepancy_from_statistics(self.train_Z_int, self.dis_type, self.global_sd, self.sim_num)
             
        
         return print("The initial value for Gaussian Process training has been done successfully. Check the initial value by attribute train_X_int and its discrepancy value by train_Y_int.")
@@ -801,7 +828,7 @@ class BOLFI_Estimator:
 
     def average_duplicates(self,decimals:int=3):
 
-        """Average targets at rounded input rows in first-occurrence order; store neat arrays."""
+        """Average targets and their statistics at rounded input rows in first-occurrence order; store neat arrays."""
         X_rounded = self.train_X.round(decimals=decimals)
         unique_vals, inverse = torch.unique(X_rounded, dim=0, return_inverse=True)
         inverse = inverse.to(device=gv.DEVICE)
@@ -827,6 +854,11 @@ class BOLFI_Estimator:
             counts[inverse[i],:] += 1
         self.train_Y_neat /= counts
 
+        # the statistics behind the targets, averaged over the same groups
+        self.train_Z_neat = torch.zeros((n_unique, self.train_Z.size(1)), dtype=gv.DATA_TYPE_torch, device=gv.DEVICE)
+        self.train_Z_neat.index_add_(0, inverse, self.train_Z.to(dtype=gv.DATA_TYPE_torch, device=gv.DEVICE))
+        self.train_Z_neat /= counts[:, :1]
+
     # ==================================================================
     # BO training loop
     # ==================================================================
@@ -840,7 +872,8 @@ class BOLFI_Estimator:
         have one column, or two for 5+6/6+5. The counter includes initial points
         and advances by batch_size; max_iters is a point budget, not a loop count.
         Auto mode stops after repeated stalls; fixed mode continues to the budget.
-        For 5+6, recalibrate attribute weights when switching stages.
+        For 5+6, recalibrate attribute weights when switching stages and re-weight all
+        stored points from their statistics (train_Z), without simulating them again.
 
         global_percentage and convergence_check_length are unused. The tol_* values
         are stored but do not control stopping. betai_function supplies the UCB weight;
@@ -874,9 +907,11 @@ class BOLFI_Estimator:
 
         self.train_X = self.train_X_int
         self.train_Y = self.train_Y_int
-        
+        self.train_Z = self.train_Z_int
+
         self.train_X_neat = self.train_X
         self.train_Y_neat = self.train_Y
+        self.train_Z_neat = self.train_Z
 
         if max_iters is not None:
             self.max_iters = max_iters
@@ -973,14 +1008,10 @@ class BOLFI_Estimator:
                     W_hat = torch.linalg.inv(Omega_hat+ self.epsilon * torch.eye(self.dim, device=gv.DEVICE, dtype=gv.DATA_TYPE_torch))
                     self.global_sd = torch.linalg.cholesky(W_hat).to(device = gv.DEVICE,dtype = gv.DATA_TYPE_torch)
                    
-                    self.dis_type="6" # switch to attribute-based discrepancy for second stage (temporary)
-                   
-                    vals_Y = self.train_Y_neat[:,1]
-                    for idx in range(self.train_X_neat.shape[0]):
-                        self.train_Y_neat[idx,1] = compute_discrepancy(beta = self.train_X_neat[idx].flatten(), simulator_fun = simulate, sim_num = self.sim_num, 
-                                                                       dis_type = self.dis_type, global_sd = self.global_sd, rgn_seed = gv.MASTER_SEED*5, sequential=idx)
-                    
-                    self.dis_type="5+6" # switch back
+                    # Re-weight every stored point from its saved statistics; nothing is simulated again.
+                    # train_Y itself is rewritten, so later calls of average_duplicates keep these values.
+                    self.train_Y = discrepancy_from_statistics(self.train_Z, self.dis_type, self.global_sd, self.sim_num)
+                    self.average_duplicates()
                 
                 stage +=1
                 
@@ -1034,18 +1065,18 @@ class BOLFI_Estimator:
             
             
             if self.system == "windows":
-                vals_Y = Parallel(n_jobs = -3,backend="threading")(delayed(compute_discrepancy)(beta = candidate_unnorm[batch_idx].flatten(), sim_num = self.sim_num, dis_type = self.dis_type, global_sd = self.global_sd, rgn_seed = gv.MASTER_SEED*6, sequential=batch_idx) for batch_idx in range(self.batch_size))
+                vals_Z = Parallel(n_jobs = -3,backend="threading")(delayed(simulated_statistics)(beta = candidate_unnorm[batch_idx].flatten(), sim_num = self.sim_num, dis_type = self.dis_type, rgn_seed = gv.MASTER_SEED*6, sequential=batch_idx) for batch_idx in range(self.batch_size))
             
             else: #os or linux
-                vals_Y = Parallel(n_jobs = -3,backend="loky")(delayed(compute_discrepancy)(beta = candidate_unnorm[batch_idx].detach().cpu().numpy().flatten(),
-                                                                                           sim_num = self.sim_num, dis_type = self.dis_type, global_sd = self.global_sd.detach().cpu(), rgn_seed = gv.MASTER_SEED*6, sequential=batch_idx) for batch_idx in range(self.batch_size))
+                vals_Z = Parallel(n_jobs = -3,backend="loky")(delayed(simulated_statistics)(beta = candidate_unnorm[batch_idx].detach().cpu().numpy().flatten(),
+                                                                                            sim_num = self.sim_num, dis_type = self.dis_type, rgn_seed = gv.MASTER_SEED*6, sequential=batch_idx) for batch_idx in range(self.batch_size))
             
-            candidate_Y =  torch.stack(vals_Y)
-            if candidate_Y.ndim == 1:          # single-stage dis_type: (batch,) -> (batch,1)
-                candidate_Y = candidate_Y.unsqueeze(-1)
+            candidate_Z = torch.stack(vals_Z)                                          # (batch, statistics)
+            candidate_Y = discrepancy_from_statistics(candidate_Z, self.dis_type, self.global_sd, self.sim_num)   # (batch, 1 or 2)
 
             self.train_X = torch.cat((self.train_X, candidate_unnorm)).to(gv.DATA_TYPE_torch)
             self.train_Y = torch.cat((self.train_Y, candidate_Y)).to(gv.DATA_TYPE_torch)
+            self.train_Z = torch.cat((self.train_Z, candidate_Z)).to(gv.DATA_TYPE_torch)
             
             self.average_duplicates()
             self.train_X_normed = self.normalize(X = self.train_X_neat)
@@ -1380,8 +1411,10 @@ class BOLFI_Estimator:
                 "train_Y_init": f'{self.file_route}bolfi_INITIAL_train_Y({self.dis_type}).csv',
                 "train_X":self.train_X,
                 "train_Y":self.train_Y,
+                "train_Z":self.train_Z,
                 "train_X_neat":self.train_X_neat,
                 "train_Y_neat":self.train_Y_neat,
+                "train_Z_neat":self.train_Z_neat,
                 "train_X_normed":self.train_X_normed,
                 "train_X_neat_route":f'{self.file_route}bolfi_FINAL_train_X({self.dis_type}).csv',
                 "train_Y_neat_route":f'{self.file_route}bolfi_FINAL_train_Y({self.dis_type}).csv',

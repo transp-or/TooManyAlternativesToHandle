@@ -31,13 +31,17 @@ source /home/preto/venvs/bolfi/bin/activate
 # Set XLA device count for JAX/AOT backends (if used)
 export XLA_FLAGS="--xla_force_host_platform_device_count=${SLURM_CPUS_ON_NODE}"
 
-# IMPORTANT: Using 24 threads as configured in the canonical script
-# This matches the notebook's behavior and fits well within the 72 CPU allocation.
-export OMP_NUM_THREADS=1
-export MKL_NUM_THREADS=1
-export OPENBLAS_NUM_THREADS=1
-export VECLIB_MAXIMUM_THREADS=1
-export NUMEXPR_NUM_THREADS=1
+# Threads = CPUs assigned to the job (#SBATCH --cpus-per-task above).
+# BOLFI_NUM_THREADS is read by run_bolfi_canonical_v2.py as its num_threads; the Python script then
+# sets OMP / MKL / NUMEXPR from it.
+# Note: the kept results (result/SA) were made with 24 threads. A run with another number is valid,
+# but its numbers will not match them digit for digit.
+export BOLFI_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+export OPENBLAS_NUM_THREADS = 1 # maybe counld assign more for linux cluster; but not useful for windows, where it is set to 1 by default
+export VECLIB_MAXIMUM_THREADS = 1 
+export NUMEXPR_NUM_THREADS = 1
 
 # Run the script with arguments
 echo "Starting estimation at: $(date)"

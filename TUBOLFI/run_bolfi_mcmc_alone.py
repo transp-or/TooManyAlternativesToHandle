@@ -8,9 +8,22 @@ machinery is in TuRbolfi_GPU.py / mnl_simulators.py.
 """
 import argparse
 import os
+import sys
+
+# Add current directory to path for imports
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
+
+# Set threading for performance; 
+# can be adjusted based on the number of available CPU cores and the workload.
+# The only place where the number of threads is set: the environment variable BOLFI_NUM_THREADS
+# (exported by the job script, script_Bolfi.run) when it is given, otherwise 24.
+num_threads = int(os.environ.get("BOLFI_NUM_THREADS") or 24)
+os.environ["OMP_NUM_THREADS"] = str(num_threads)
+os.environ["MKL_NUM_THREADS"] = str(num_threads)
+os.environ["NUMEXPR_NUM_THREADS"] = str(num_threads)
+
 import pickle
 import random
-import sys
 import time
 import tracemalloc
 import warnings
@@ -23,14 +36,6 @@ import torch
 import matplotlib
 matplotlib.use("Agg")  # non-interactive: plt.show() is a no-op, never blocks the batch run
 import matplotlib.pyplot as plt
-
-# Add current directory to path for imports
-sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
-
-# Set threading for performance
-os.environ["OMP_NUM_THREADS"] = "24"
-os.environ["MKL_NUM_THREADS"] = "24"
-os.environ["NUMEXPR_NUM_THREADS"] = "24"
 
 # Import BOLFI and Global modules
 import GLOBAL_GPU as gv
@@ -395,7 +400,7 @@ def train_gp(args, DEVICE):
         print("Simulator: all  (utility + epsilon, argmax over alternatives)")
 
     # Results folder
-    folder_path = base_dir / "final_result" / f"{args.simulator_type}" / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
+    folder_path = base_dir / "result" / f"{args.simulator_type}" / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
     folder_path.mkdir(parents=True, exist_ok=True)
     bolfi_estimator = None
     # Start BOLFI
@@ -555,7 +560,7 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
     if getattr(args, "gp_route", None):
         gp_route = Path(args.gp_route)
     else:
-        gp_route = (base_dir / "final_result" / f"{args.simulator_type}"
+        gp_route = (base_dir / "result" / f"{args.simulator_type}"
                     / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
                     / f"bolfi_training_results_summary({args.dis_type}).pkl")
     if not gp_route.exists():
@@ -593,7 +598,7 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
     gv.ATTRIBUTE_MATRIX = torch.tensor(attr_matrix, dtype=gv.DATA_TYPE_torch, device=DEVICE)
     gv.SCALED_ATTRIBUTE_MATRIX = gv.ATTRIBUTE_MATRIX.clone().detach()
 
-    folder_path = (base_dir / "final_result" / f"{args.simulator_type}"
+    folder_path = (base_dir / "result" / f"{args.simulator_type}"
                    / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}")   # Use the canonical output folder, even with a custom input checkpoint.
     folder_path.mkdir(parents=True, exist_ok=True)
 
@@ -863,7 +868,7 @@ def main(P,J,N):
     parser.add_argument("--dis_type", type=str, default="5+6")
     parser.add_argument("--seed", type=int, default=None,
                         help="Training seed; defaults to the canonical SA dataset seed, otherwise 42")
-    # version suffix and max_iters are fixed: folder = final_result/{sim}/{data_id}_D{dis}_SIM{sim_num}
+    # version suffix and max_iters are fixed: folder = result/{sim}/{data_id}_D{dis}_SIM{sim_num}
     # (no suffix), max_iters = 150 * P.
     parser.add_argument("--batch_size", type=int, default=2)
     parser.add_argument("--convergence_type", type=str, default="fixed")
@@ -880,8 +885,12 @@ def main(P,J,N):
                              "faster when J is large, at O(m) cost per sweep")
     
     def write_time_log(file_route):
-        """Write time_log to time_log.txt in the BOLFI result folder (overwritten after each step)."""
-        with open(os.path.join(file_route, "time_log.txt"), "w") as f:
+        """Write the step times to time_log_mcmc_only.txt in the BOLFI result folder.
+
+        A name of its own: time_log.txt there is the log of the full run (run_bolfi_canonical_v2.py)
+        and is left untouched.
+        """
+        with open(os.path.join(file_route, "time_log_mcmc_only.txt"), "w") as f:
             f.write(f"P={args.P}, J={args.J}, N={args.N}, seed={args.seed}\n")
             f.write(f"simulator={args.simulator_type}, mh_steps={args.mh_steps}, "
                     f"mh_steps_warm={args.mh_steps_warm}, sa_mtm_m={args.sa_mtm_m}\n")
@@ -890,7 +899,7 @@ def main(P,J,N):
             total = time.time() - t_start
             f.write(f"{'total':<25s} {total:12.2f} s  ({total / 60:8.2f} min)\n")
     args = parser.parse_args()
-    result_dir = (Path(__file__).parent / "final_result" / f"{args.simulator_type}"
+    result_dir = (Path(__file__).parent / "result" / f"{args.simulator_type}"
                   / f"J{args.J}_P{args.P}_N{args.N // 1000}k_I{args.I}C{args.C}M{args.M}_D{args.dis_type}_SIM{args.sim_num}")
     if args.seed is None:
         canonical_sa = (

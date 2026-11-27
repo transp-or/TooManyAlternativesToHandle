@@ -8,9 +8,22 @@ machinery is in TuRbolfi_GPU.py / mnl_simulators.py.
 """
 import argparse
 import os
+import sys
+
+# Add current directory to path for imports
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
+
+# Set threading for performance; 
+# can be adjusted based on the number of available CPU cores and the workload.
+# The only place where the number of threads is set: the environment variable BOLFI_NUM_THREADS
+# (exported by the job script, script_Bolfi.run) when it is given, otherwise 24.
+num_threads = int(os.environ.get("BOLFI_NUM_THREADS") or 24)
+os.environ["OMP_NUM_THREADS"] = str(num_threads)
+os.environ["MKL_NUM_THREADS"] = str(num_threads)
+os.environ["NUMEXPR_NUM_THREADS"] = str(num_threads)
+
 import pickle
 import random
-import sys
 import time
 import tracemalloc
 import warnings
@@ -24,13 +37,7 @@ import matplotlib
 matplotlib.use("Agg")  # non-interactive: plt.show() is a no-op, never blocks the batch run
 import matplotlib.pyplot as plt
 
-# Add current directory to path for imports
-sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
-# Set threading for performance
-os.environ["OMP_NUM_THREADS"] = "24"
-os.environ["MKL_NUM_THREADS"] = "24"
-os.environ["NUMEXPR_NUM_THREADS"] = "24"
 
 # Import BOLFI and Global modules
 import GLOBAL_GPU as gv
@@ -50,6 +57,9 @@ torch.set_default_dtype(torch.float64)
 
 # Keep the data outside TUBOLFI
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "data" / "final_2310"
+
+# Results folder next to this script: train_gp writes there, gp_retrive and the MCMC read and write there.
+RESULT_FOLDER = "result"
 
 
 def set_determinism(seed):
@@ -307,6 +317,7 @@ def merge_attributes_matrix(df_individuals, df_restaurants, real_parameter, P, J
             interacted_attributes_only=interacted_attributes_only
         )
     return all_attributes_matrices
+
 def betai_function(iter:int, param_dim: int,**params):                
     """Return the UCB exploration weight from the training-point counter and dimension."""
    
@@ -395,7 +406,7 @@ def train_gp(args, DEVICE):
         print("Simulator: all  (utility + epsilon, argmax over alternatives)")
 
     # Results folder
-    folder_path = base_dir / "final_result" / f"{args.simulator_type}" / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
+    folder_path = base_dir / RESULT_FOLDER / f"{args.simulator_type}" / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
     folder_path.mkdir(parents=True, exist_ok=True)
     bolfi_estimator = None
     # Start BOLFI
@@ -555,7 +566,7 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
     if getattr(args, "gp_route", None):
         gp_route = Path(args.gp_route)
     else:
-        gp_route = (base_dir / "final_result" / f"{args.simulator_type}"
+        gp_route = (base_dir / RESULT_FOLDER / f"{args.simulator_type}"
                     / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
                     / f"bolfi_training_results_summary({args.dis_type}).pkl")
     if not gp_route.exists():
@@ -593,7 +604,7 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
     gv.ATTRIBUTE_MATRIX = torch.tensor(attr_matrix, dtype=gv.DATA_TYPE_torch, device=DEVICE)
     gv.SCALED_ATTRIBUTE_MATRIX = gv.ATTRIBUTE_MATRIX.clone().detach()
 
-    folder_path = (base_dir / "final_result" / f"{args.simulator_type}"
+    folder_path = (base_dir / RESULT_FOLDER / f"{args.simulator_type}"
                    / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}")   # Use the canonical output folder, even with a custom input checkpoint.
     folder_path.mkdir(parents=True, exist_ok=True)
 
@@ -838,12 +849,116 @@ SA_DATASET_SEEDS = {
     (100, 20000): 42,
     (100, 50000): 42,
     (200, 10000): 42,
-    (200, 20000): 41,
+    (200, 20000): 42,#41,
     (200, 50000): 42,
-    (500, 10000): 41,
+    (500, 10000): 42,#41,
     (500, 20000): 42,
     (500, 50000): 42,
 }
+
+
+def train_gp_time_parts(bolfi_estimator, train_gp_seconds):
+    """Split the time of train_gp into its parts: (indent level, label, seconds) rows for time_log.txt.
+
+    Uses what the training already records: gp_training_time (the training as timed inside train_gp)
+    and time_log (seconds per BO iteration, also saved in the pickle; entry k is the iteration that
+    starts with init_num + k * batch_size points). iter_min and iter_early_stop are the point counts
+    at the stage switch and at the early stop (None when not reached).
+    """
+    iter_times = np.asarray(bolfi_estimator.time_log, dtype=float)
+    init_num, batch_size = int(bolfi_estimator.init_num), int(bolfi_estimator.batch_size)
+    n_end = init_num + batch_size * len(iter_times)                 # points at the end of the BO loop
+    switch, stop = bolfi_estimator.iter_min, bolfi_estimator.iter_early_stop
+    training_seconds = bolfi_estimator.gp_training_time
+
+    # First row: the training time outside the BO iterations, i.e. the set-up and the initial points
+    # before the loop and the GP fitting after its last iteration.
+    rows = [(1, "initial points, set-up, final GP fit", training_seconds - iter_times.sum()),
+            (1, f"BO loop, {len(iter_times)} iterations, {init_num} to {n_end} points", iter_times.sum())]
+    k, stage = 0, ""                                                # first iteration not listed yet
+    if switch is not None:
+        k_switch = (int(switch) - init_num) // batch_size
+        rows.append((2, f"stage 1, to {switch} points", iter_times[:k_switch].sum()))
+        rows.append((2, "iteration of the stage switch", iter_times[k_switch:k_switch + 1].sum()))
+        k, stage = k_switch + 1, "stage 2, "
+    if stop is not None:
+        k_stop = (int(stop) - init_num) // batch_size
+        rows.append((2, f"{stage}to the early stop at {stop} points", iter_times[k:k_stop].sum()))
+        if k_stop < len(iter_times):                                # fixed run: training went on after it
+            rows.append((2, f"after the early stop, to {n_end} points", iter_times[k_stop:].sum()))
+    else:
+        rows.append((2, f"{stage}to {n_end} points", iter_times[k:].sum()))
+    rows.append((1, "data loading, saving and plots", train_gp_seconds - training_seconds))
+    if stop is not None:
+        rows.append((1, f"BO loop up to the early stop ({stop} points)", iter_times[:k_stop].sum()))
+    return rows
+
+
+# Simulator calls outside the BO batches, as set in the code that makes them.
+COLD_BO_ITERS = 1         # train_gp: reset_sa_simulator(cold_bo_iters=1)
+SWITCH_PILOT_SIMS = 30    # train_bolfi: pilot_num, the simulations for the weight matrix at the stage switch of 5+6
+SIGMA2_REPEATS = 50       # est_sigma2: simulator calls at the best point after training
+ATTR_PILOT_CALLS = 50     # train_gp: pilot_num, the calls of the enumerating simulator before training for type 6
+
+
+def utility_evaluation_count(args, init_num, batch_size, n_iterations, iter_min):
+    """Utility evaluations of a training with n_iterations BO iterations; one evaluation is one x'beta,
+    for one person and one alternative.
+
+    One simulator call with S simulations costs
+        SA  : S * N * (sweeps * sa_mtm_m + 2)   sa_mtm_m candidates in every sweep, plus the starting
+                                                choice and the observed choice once each
+        all : N * J                             every alternative once, whatever S is
+    Simulator calls, S = sim_num unless stated:
+        init_num + batch_size * COLD_BO_ITERS                   with mh_steps sweeps (initial points and
+                                                                the first BO iteration)
+        batch_size per BO iteration after that                  with the first value of mh_steps_warm up to
+                                                                and including the iteration of the stage
+                                                                switch, with the second value after it
+        1 at the stage switch of 5+6, S = SWITCH_PILOT_SIMS     with the first value of mh_steps_warm
+        SIGMA2_REPEATS after training (est_sigma2)              with the sweeps of the last stage
+    Type 6 adds ATTR_PILOT_CALLS * N * J for its pilot with the enumerating simulator. gp_retrive and
+    the MCMC evaluate no utility. Returns None for 6+5: the iteration of its stage switch is not recorded.
+    """
+    if args.dis_type == "6+5":
+        return None
+    N, S, m = int(args.N), int(args.sim_num), max(1, int(args.sa_mtm_m))
+    sa = str(args.simulator_type).lower() in ("sa", "seq", "mh")
+    warm = [int(x) for x in str(args.mh_steps_warm or "").replace(",", " ").split()] or [int(args.mh_steps)]
+    k_init, k1, k2 = int(args.mh_steps), warm[0], warm[min(1, len(warm) - 1)]
+
+    def call(sims, sweeps):
+        return sims * N * (sweeps * m + 2) if sa else N * int(args.J)
+
+    switched = iter_min is not None                                  # recorded for 5+6 only
+    cold = min(COLD_BO_ITERS, n_iterations)
+    # BO iterations run with the stage-1 sweeps: all of them, or those up to and including the switch
+    n1 = min((int(iter_min) - init_num) // batch_size + 1, n_iterations) if switched else n_iterations
+    total = (init_num + batch_size * cold) * call(S, k_init)
+    total += batch_size * max(n1 - cold, 0) * call(S, k1)
+    total += batch_size * (n_iterations - n1) * call(S, k2)
+    if switched:
+        total += call(SWITCH_PILOT_SIMS, k1)
+    total += SIGMA2_REPEATS * call(S, k2 if switched else k1)
+    if args.dis_type == "6":
+        total += ATTR_PILOT_CALLS * N * int(args.J)
+    return total
+
+
+def utility_evaluation_text(args, bolfi_estimator):
+    """Text of the 'utility evaluations' line of time_log.txt: the count of the whole run and, when the
+    training went on after the early stop, the count of a run that ends at the early stop."""
+    init_num, batch_size = int(bolfi_estimator.init_num), int(bolfi_estimator.batch_size)
+    n_iterations = len(bolfi_estimator.time_log)
+    switch, stop = bolfi_estimator.iter_min, bolfi_estimator.iter_early_stop
+    total = utility_evaluation_count(args, init_num, batch_size, n_iterations, switch)
+    if total is None:
+        return None
+    text = f"{total:,d}"
+    if stop is not None and (int(stop) - init_num) // batch_size < n_iterations:
+        at_stop = utility_evaluation_count(args, init_num, batch_size, (int(stop) - init_num) // batch_size, switch)
+        text += f"  ({at_stop:,d} for a run ending at the early stop)"
+    return text
 
 
 def main(P,J,N):
@@ -863,10 +978,10 @@ def main(P,J,N):
     parser.add_argument("--dis_type", type=str, default="5+6")
     parser.add_argument("--seed", type=int, default=None,
                         help="Training seed; defaults to the canonical SA dataset seed, otherwise 42")
-    # version suffix and max_iters are fixed: folder = final_result/{sim}/{data_id}_D{dis}_SIM{sim_num}
+    # version suffix and max_iters are fixed: folder = RESULT_FOLDER/{sim}/{data_id}_D{dis}_SIM{sim_num}
     # (no suffix), max_iters = 150 * P.
     parser.add_argument("--batch_size", type=int, default=2)
-    parser.add_argument("--convergence_type", type=str, default="fixed")
+    parser.add_argument("--convergence_type", type=str, default="fixed", choices=["auto", "fixed"])
     parser.add_argument("--simulator_type", type=str, default="SA", choices=["all", "SA"],
                         help="'all' = utility+epsilon argmax over all alternatives; "
                              "'SA' = sequential-adjustment, Multiple-Try Metropolis step(s) ")
@@ -889,24 +1004,35 @@ def main(P,J,N):
 
     # step name -> elapsed seconds
     time_log = {}
+    train_gp_parts = []   # parts of the train_gp time (stages, early stop), listed below it in the log
+    utility_text = None   # last line of the log: number of utility evaluations
     t_start = time.time()
 
     def write_time_log(file_route):
-        """Write time_log to time_log.txt in the BOLFI result folder (overwritten after each step)."""
+        """Write the step times to time_log.txt in the BOLFI result folder (overwritten after each step)."""
+        rows = []                                    # (label, seconds), in file order
+        for step, sec in time_log.items():
+            rows.append((step, sec))
+            if step == "train_gp":
+                rows += [("   " * level + label, part) for level, label, part in train_gp_parts]
+        rows.append(("total", time.time() - t_start))
+        width = max(len(label) for label, _ in rows)
         with open(os.path.join(file_route, "time_log.txt"), "w") as f:
             f.write(f"P={args.P}, J={args.J}, N={args.N}, seed={args.seed}\n")
             f.write(f"simulator={args.simulator_type}, mh_steps={args.mh_steps}, "
                     f"mh_steps_warm={args.mh_steps_warm}, sa_mtm_m={args.sa_mtm_m}\n")
-            for step, sec in time_log.items():
-                f.write(f"{step:<25s} {sec:12.2f} s  ({sec / 60:8.2f} min)\n")
-            total = time.time() - t_start
-            f.write(f"{'total':<25s} {total:12.2f} s  ({total / 60:8.2f} min)\n")
+            for label, sec in rows:
+                f.write(f"{label:<{width}s} {sec:8.2f} s  ({sec / 60:7.2f} min)\n")
+            if utility_text is not None:
+                f.write(f"{'utility evaluations':<{width}s} {utility_text}\n")
 
     t0 = time.time()
     bolfi_estimator = train_gp(args, DEVICE)
     time_log["train_gp"] = time.time() - t0
     if bolfi_estimator:
         result_dir = bolfi_estimator.file_route
+        train_gp_parts = train_gp_time_parts(bolfi_estimator, time_log["train_gp"])
+        utility_text = utility_evaluation_text(args, bolfi_estimator)
         write_time_log(result_dir)
     # estimation with early stop
         early_stop = bolfi_estimator.iter_early_stop if bolfi_estimator else None
@@ -938,5 +1064,8 @@ if __name__ == "__main__":
     P = 10
     J = 100
     N = 10000
+
+    # for J in [100, 200, 500]:
+    #     for N in [10000, 20000, 50000]:
     print(f"\nRunning BOLFI for P={P}, J={J}, N={N}...")
     main(P, J, N)

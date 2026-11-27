@@ -8,9 +8,22 @@ machinery is in TuRbolfi_GPU.py / mnl_simulators.py.
 """
 import argparse
 import os
+import sys
+
+# Add current directory to path for imports
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
+
+# Set threading for performance; 
+# can be adjusted based on the number of available CPU cores and the workload.
+# The only place where the number of threads is set: the environment variable BOLFI_NUM_THREADS
+# (exported by the job script, script_Bolfi.run) when it is given, otherwise 24.
+num_threads = int(os.environ.get("BOLFI_NUM_THREADS") or 24)
+os.environ["OMP_NUM_THREADS"] = str(num_threads)
+os.environ["MKL_NUM_THREADS"] = str(num_threads)
+os.environ["NUMEXPR_NUM_THREADS"] = str(num_threads)
+
 import pickle
 import random
-import sys
 import time
 import tracemalloc
 import warnings
@@ -23,14 +36,6 @@ import torch
 import matplotlib
 matplotlib.use("Agg")  # non-interactive: plt.show() is a no-op, never blocks the batch run
 import matplotlib.pyplot as plt
-
-# Add current directory to path for imports
-sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
-
-# Set threading for performance
-os.environ["OMP_NUM_THREADS"] = "24"
-os.environ["MKL_NUM_THREADS"] = "24"
-os.environ["NUMEXPR_NUM_THREADS"] = "24"
 
 # Import BOLFI and Global modules
 import GLOBAL_GPU as gv
@@ -395,7 +400,7 @@ def train_gp(args, DEVICE):
         print("Simulator: all  (utility + epsilon, argmax over alternatives)")
 
     # Results folder
-    folder_path = base_dir / "final_result" / f"{args.simulator_type}" / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
+    folder_path = base_dir / "result" / f"{args.simulator_type}" / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
     folder_path.mkdir(parents=True, exist_ok=True)
     bolfi_estimator = None
     # Start BOLFI
@@ -555,7 +560,7 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
     if getattr(args, "gp_route", None):
         gp_route = Path(args.gp_route)
     else:
-        gp_route = (base_dir / "final_result" / f"{args.simulator_type}"
+        gp_route = (base_dir / "result" / f"{args.simulator_type}"
                     / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
                     / f"bolfi_training_results_summary({args.dis_type}).pkl")
     if not gp_route.exists():
@@ -593,7 +598,7 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
     gv.ATTRIBUTE_MATRIX = torch.tensor(attr_matrix, dtype=gv.DATA_TYPE_torch, device=DEVICE)
     gv.SCALED_ATTRIBUTE_MATRIX = gv.ATTRIBUTE_MATRIX.clone().detach()
 
-    folder_path = (base_dir / "final_result" / f"{args.simulator_type}"
+    folder_path = (base_dir / "result" / f"{args.simulator_type}"
                    / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}")   # Use the canonical output folder, even with a custom input checkpoint.
     folder_path.mkdir(parents=True, exist_ok=True)
 
@@ -707,18 +712,16 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
 
 
 
-def MCMC_sampling(args, bolfi_estimator, DEVICE,notes=None, version = "",
-                  max_draws=20000, min_draws=1000, check_every=500,
-                  rhat_max=1.01, ess_min=400, min_converged=None):
+def MCMC_sampling(args, bolfi_estimator, DEVICE,notes=None, version = ""):
+                  # arguments of the convergence-based stopping, commented out with it (see below):
+                  # max_draws=20000, min_draws=1000, check_every=500,
+                  # rhat_max=1.01, ess_min=400, min_converged=None):
     """Return four DEMetropolisZ chains and save trace/summary files.
 
     Use Normal(0, 10) priors and a GP likelihood with a variance penalty.
-    Each chain uses 2,500 tuning steps and seed 42, then draws until converged:
-    every check_every post-tuning draws (from min_draws on) compute R-hat and
-    bulk/tail ESS on the draws so far, and stop once at least min_converged
-    parameters (None = all) have R-hat < rhat_max and both ESS > ess_min.
-    Stop at max_draws per chain otherwise. The saved trace is cut to the draw
-    count at which convergence was declared.
+    Each chain uses 2,500 tuning steps and 5,000 draws, with seed 42, as in
+    run_bolfi_canonical_v2.py, so that the same GP and tolerance give the same output.
+    The convergence-based stopping (draw until R-hat and ESS pass) is commented out below.
     notes selects the initialization/threshold slice and output suffix.
     Return None if MCMC dependencies are unavailable.
     """
@@ -800,61 +803,63 @@ def MCMC_sampling(args, bolfi_estimator, DEVICE,notes=None, version = "",
                                 scaling = 5*1e-4,
                                 tune="lambda") # Adapt the proposal scale during tuning.
 
-        # ---- convergence-based stopping (callback runs in the main process) ----
-        n_chains = 4
-        n_need = len(beta_name) if min_converged is None else min(int(min_converged), len(beta_name))
-        post_draws = [[] for _ in range(n_chains)]       # per chain: list of post-tuning parameter vectors
-        stop_state = {"next_check": max(int(min_draws), int(check_every)), "n_stop": None}
-
-        def convergence_callback(trace, draw):
-            if draw.tuning:
-                return
-            post_draws[draw.chain].append([float(np.asarray(draw.point[name])) for name in beta_name])
-            n_common = min(len(d) for d in post_draws)    # chains progress at slightly different speeds
-            if n_common < stop_state["next_check"]:
-                return
-            n = stop_state["next_check"]
-            stop_state["next_check"] += int(check_every)
-            arr = np.asarray([d[:n] for d in post_draws])                  # (chain, draw, param)
-            ds = az.convert_to_dataset({name: arr[:, :, i] for i, name in enumerate(beta_name)})
-            rhat = az.rhat(ds)
-            ess_b = az.ess(ds, method="bulk")
-            ess_t = az.ess(ds, method="tail")
-            ok = [(float(rhat[nm]) < rhat_max) and (float(ess_b[nm]) > ess_min) and (float(ess_t[nm]) > ess_min)
-                  for nm in beta_name]
-            print(f"\n  [convergence check @ {n} draws/chain] {sum(ok)}/{len(beta_name)} converged "
-                  f"(max R-hat={max(float(rhat[nm]) for nm in beta_name):.3f}, "
-                  f"min bulk ESS={min(float(ess_b[nm]) for nm in beta_name):.0f}, "
-                  f"min tail ESS={min(float(ess_t[nm]) for nm in beta_name):.0f})")
-            if sum(ok) >= n_need:
-                stop_state["n_stop"] = n
-                raise KeyboardInterrupt   # PyMC stops sampling and returns the trace so far
-
-        print(f"Running MCMC Chains (stop when >= {n_need}/{len(beta_name)} params have "
-              f"R-hat < {rhat_max} and bulk/tail ESS > {ess_min}; check every {check_every} "
-              f"draws from {min_draws}; max {max_draws} draws/chain)...")
+        # ---- convergence-based stopping (callback runs in the main process): COMMENTED OUT ----
+        # The chains now run a fixed 5,000 draws, as in run_bolfi_canonical_v2.py.
+        # n_chains = 4
+        # n_need = len(beta_name) if min_converged is None else min(int(min_converged), len(beta_name))
+        # post_draws = [[] for _ in range(n_chains)]       # per chain: list of post-tuning parameter vectors
+        # stop_state = {"next_check": max(int(min_draws), int(check_every)), "n_stop": None}
+        #
+        # def convergence_callback(trace, draw):
+        #     if draw.tuning:
+        #         return
+        #     post_draws[draw.chain].append([float(np.asarray(draw.point[name])) for name in beta_name])
+        #     n_common = min(len(d) for d in post_draws)    # chains progress at slightly different speeds
+        #     if n_common < stop_state["next_check"]:
+        #         return
+        #     n = stop_state["next_check"]
+        #     stop_state["next_check"] += int(check_every)
+        #     arr = np.asarray([d[:n] for d in post_draws])                  # (chain, draw, param)
+        #     ds = az.convert_to_dataset({name: arr[:, :, i] for i, name in enumerate(beta_name)})
+        #     rhat = az.rhat(ds)
+        #     ess_b = az.ess(ds, method="bulk")
+        #     ess_t = az.ess(ds, method="tail")
+        #     ok = [(float(rhat[nm]) < rhat_max) and (float(ess_b[nm]) > ess_min) and (float(ess_t[nm]) > ess_min)
+        #           for nm in beta_name]
+        #     print(f"\n  [convergence check @ {n} draws/chain] {sum(ok)}/{len(beta_name)} converged "
+        #           f"(max R-hat={max(float(rhat[nm]) for nm in beta_name):.3f}, "
+        #           f"min bulk ESS={min(float(ess_b[nm]) for nm in beta_name):.0f}, "
+        #           f"min tail ESS={min(float(ess_t[nm]) for nm in beta_name):.0f})")
+        #     if sum(ok) >= n_need:
+        #         stop_state["n_stop"] = n
+        #         raise KeyboardInterrupt   # PyMC stops sampling and returns the trace so far
+        #
+        # print(f"Running MCMC Chains (stop when >= {n_need}/{len(beta_name)} params have "
+        #       f"R-hat < {rhat_max} and bulk/tail ESS > {ess_min}; check every {check_every} "
+        #       f"draws from {min_draws}; max {max_draws} draws/chain)...")
+        print("Running MCMC Chains...")
         trace = pm.sample(
-            draws=int(max_draws),
+            draws=5000,               # was: draws=int(max_draws)
             tune=2500,
-            chains=n_chains,
+            chains=4,                 # was: chains=n_chains
             cores=4,
             step = step,
             initvals=start_dict,
             random_seed=42,
             progressbar=True,
-            callback=convergence_callback,
+            # callback=convergence_callback,
         )
 
-    n_stop = stop_state["n_stop"]
-    if n_stop is not None:
-        # After an interrupt PyMC may keep only the longest chains, dropping slower ones,
-        # so rebuild the posterior from exactly the n_stop x 4 draws that passed the check.
-        arr = np.asarray([d[:n_stop] for d in post_draws])                 # (chain, draw, param)
-        trace = az.from_dict(posterior={name: arr[:, :, i] for i, name in enumerate(beta_name)})
-        print(f"MCMC converged: stopped at {n_stop} draws/chain ({n_chains} chains).")
-    else:
-        print(f"WARNING: convergence criteria not met within {max_draws} draws/chain; "
-              f"saving all {trace.posterior.sizes['draw']} draws.")
+    # n_stop = stop_state["n_stop"]
+    # if n_stop is not None:
+    #     # After an interrupt PyMC may keep only the longest chains, dropping slower ones,
+    #     # so rebuild the posterior from exactly the n_stop x 4 draws that passed the check.
+    #     arr = np.asarray([d[:n_stop] for d in post_draws])                 # (chain, draw, param)
+    #     trace = az.from_dict(posterior={name: arr[:, :, i] for i, name in enumerate(beta_name)})
+    #     print(f"MCMC converged: stopped at {n_stop} draws/chain ({n_chains} chains).")
+    # else:
+    #     print(f"WARNING: convergence criteria not met within {max_draws} draws/chain; "
+    #           f"saving all {trace.posterior.sizes['draw']} draws.")
 
     # Save trace summary
     # Persist a 95% HDI summary.  The raw NetCDF trace remains the source of
@@ -889,9 +894,9 @@ SA_DATASET_SEEDS = {
     (100, 20000): 42,
     (100, 50000): 42,
     (200, 10000): 42,
-    (200, 20000): 41,
+    (200, 20000): 42,
     (200, 50000): 42,
-    (500, 10000): 41,
+    (500, 10000): 42,
     (500, 20000): 42,
     (500, 50000): 42,
 }
@@ -914,7 +919,7 @@ def main(P,J,N):
     parser.add_argument("--dis_type", type=str, default="5+6")
     parser.add_argument("--seed", type=int, default=None,
                         help="Training seed; defaults to the canonical SA dataset seed, otherwise 42")
-    # version suffix and max_iters are fixed: folder = final_result/{sim}/{data_id}_D{dis}_SIM{sim_num}
+    # version suffix and max_iters are fixed: folder = result/{sim}/{data_id}_D{dis}_SIM{sim_num}
     # (no suffix), max_iters = 150 * P.
     parser.add_argument("--batch_size", type=int, default=2)
     parser.add_argument("--convergence_type", type=str, default="fixed")
@@ -940,7 +945,7 @@ def main(P,J,N):
     print(f"Training seed: {args.seed}")
 
     # step name -> elapsed seconds
-    for tol_quantile in [0.8, 0.85, 0.90, 0.95, 0.975, 0.99]:
+    for tol_quantile in [0.8, 0.85, 0.90, 0.95]:
         print(f"\nRetrieving GP and running MCMC with tol_quantile={tol_quantile}...")
         bolfi_estimator = gp_retrive(args, DEVICE,
                                             tol_quantile=tol_quantile,

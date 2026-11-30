@@ -56,6 +56,18 @@ torch.set_default_dtype(torch.float64)
 # Keep the data outside TUBOLFI
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "data" / "final_2310"
 
+# Where gp_retrive reads the saved GP checkpoint and where the MCMC writes its output:
+# RESULT_FOLDER/{subfolder}/{data_id}_D{dis}_SIM{sim_num}/ next to this script.
+# final_result/SA_cluster holds the SA runs made on the EPFL cluster (training only, no MCMC).
+RESULT_FOLDER = "final_result"
+RESULT_SUBFOLDER = {"SA": "SA_cluster"}   # simulator_type -> subfolder; other types use their own name
+
+
+def result_root(simulator_type):
+    """Folder that holds one result folder per dataset for this simulator type."""
+    return (Path(__file__).resolve().parent / RESULT_FOLDER
+            / RESULT_SUBFOLDER.get(simulator_type, simulator_type))
+
 
 def set_determinism(seed):
     """Seed Python, NumPy and PyTorch, configure CUDA, and request deterministic operations."""
@@ -560,7 +572,7 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
     if getattr(args, "gp_route", None):
         gp_route = Path(args.gp_route)
     else:
-        gp_route = (base_dir / "result" / f"{args.simulator_type}"
+        gp_route = (result_root(args.simulator_type)
                     / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
                     / f"bolfi_training_results_summary({args.dis_type}).pkl")
     if not gp_route.exists():
@@ -598,7 +610,7 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
     gv.ATTRIBUTE_MATRIX = torch.tensor(attr_matrix, dtype=gv.DATA_TYPE_torch, device=DEVICE)
     gv.SCALED_ATTRIBUTE_MATRIX = gv.ATTRIBUTE_MATRIX.clone().detach()
 
-    folder_path = (base_dir / "result" / f"{args.simulator_type}"
+    folder_path = (result_root(args.simulator_type)
                    / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}")   # Use the canonical output folder, even with a custom input checkpoint.
     folder_path.mkdir(parents=True, exist_ok=True)
 
@@ -919,7 +931,7 @@ def main(P,J,N):
     parser.add_argument("--dis_type", type=str, default="5+6")
     parser.add_argument("--seed", type=int, default=None,
                         help="Training seed; defaults to the canonical SA dataset seed, otherwise 42")
-    # version suffix and max_iters are fixed: folder = result/{sim}/{data_id}_D{dis}_SIM{sim_num}
+    # version suffix and max_iters are fixed: folder = result_root(sim)/{data_id}_D{dis}_SIM{sim_num}
     # (no suffix), max_iters = 150 * P.
     parser.add_argument("--batch_size", type=int, default=2)
     parser.add_argument("--convergence_type", type=str, default="fixed")

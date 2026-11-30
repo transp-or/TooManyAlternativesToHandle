@@ -1,0 +1,7 @@
+P=10, J=200, N=50000, seed=42
+simulator=SA, mh_steps=30, mh_steps_warm=20,10, sa_mtm_m=5
+GP retrieve_early_stop           14.07 s  (    0.23 min)
+MCMC_iter_early_stop             61.47 s  (    1.02 min)
+GP retrieve_iter_all             16.46 s  (    0.27 min)
+MCMC_iter_iter_all               68.25 s  (    1.14 min)
+total                           160.26 s  (    2.67 min)

@@ -400,7 +400,7 @@ def train_gp(args, DEVICE):
         print("Simulator: all  (utility + epsilon, argmax over alternatives)")
 
     # Results folder
-    folder_path = base_dir / "result" / f"{args.simulator_type}" / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
+    folder_path = base_dir / "final_result" / "SA_cluster" / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
     folder_path.mkdir(parents=True, exist_ok=True)
     bolfi_estimator = None
     # Start BOLFI
@@ -560,7 +560,7 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
     if getattr(args, "gp_route", None):
         gp_route = Path(args.gp_route)
     else:
-        gp_route = (base_dir / "result" / f"{args.simulator_type}"
+        gp_route = (base_dir / "final_result" / "SA_cluster"
                     / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}"
                     / f"bolfi_training_results_summary({args.dis_type}).pkl")
     if not gp_route.exists():
@@ -598,7 +598,7 @@ def gp_retrive(args, DEVICE, tol_quantile=0.95, gp_iters=None,notes = "max_iters
     gv.ATTRIBUTE_MATRIX = torch.tensor(attr_matrix, dtype=gv.DATA_TYPE_torch, device=DEVICE)
     gv.SCALED_ATTRIBUTE_MATRIX = gv.ATTRIBUTE_MATRIX.clone().detach()
 
-    folder_path = (base_dir / "result" / f"{args.simulator_type}"
+    folder_path = (base_dir / "final_result" / "SA_cluster"
                    / f"{data_id}_D{args.dis_type}_SIM{args.sim_num}")   # Use the canonical output folder, even with a custom input checkpoint.
     folder_path.mkdir(parents=True, exist_ok=True)
 
@@ -843,9 +843,9 @@ SA_DATASET_SEEDS = {
     (100, 20000): 42,
     (100, 50000): 42,
     (200, 10000): 42,
-    (200, 20000): 41,
+    (200, 20000): 42,
     (200, 50000): 42,
-    (500, 10000): 41,
+    (500, 10000): 42,
     (500, 20000): 42,
     (500, 50000): 42,
 }
@@ -899,7 +899,7 @@ def main(P,J,N):
             total = time.time() - t_start
             f.write(f"{'total':<25s} {total:12.2f} s  ({total / 60:8.2f} min)\n")
     args = parser.parse_args()
-    result_dir = (Path(__file__).parent / "result" / f"{args.simulator_type}"
+    result_dir = (Path(__file__).parent / "final_result" / "SA_cluster"
                   / f"J{args.J}_P{args.P}_N{args.N // 1000}k_I{args.I}C{args.C}M{args.M}_D{args.dis_type}_SIM{args.sim_num}")
     if args.seed is None:
         canonical_sa = (
@@ -915,9 +915,19 @@ def main(P,J,N):
     bolfi_estimator = gp_retrive(args, DEVICE,
                                         tol_quantile=0.85,
                                         notes="early_stop")
-    
+    step_times["GP retrieve_early_stop"] = time.time() - t0
+    t0 = time.time()
     MCMC_sampling(args, bolfi_estimator, DEVICE,notes="early_stop")
     step_times["MCMC_iter_early_stop"] = time.time() - t0
+    t0 = time.time()
+    bolfi_estimator = gp_retrive(args, DEVICE,
+                                            tol_quantile=0.85,
+                                            notes="iter_all")
+    step_times["GP retrieve_iter_all"] = time.time() - t0
+    t0 = time.time()
+    MCMC_sampling(args, bolfi_estimator, DEVICE,notes="iter_all")
+    step_times["MCMC_iter_iter_all"] = time.time() - t0
+    
     write_time_log(result_dir)
 
 

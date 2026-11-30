@@ -1,0 +1,777 @@
+===== REPRODUCIBILITY =====
+lun 30 nov 2026 08:06:01 UTC
+3b3ef8bb580368c63618d6b36477a48274a9b683
+ M TuRbolfi_GPU.py
+ D final_result/README.md
+MD final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop_tol=0.800.csv
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop_tol=0.850.csv
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop_tol=0.900.csv
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop_tol=0.950.csv
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop_tol=0.975.csv
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop_tol=0.990.csv
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop_tol=0.800.nc
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop_tol=0.850.nc
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop_tol=0.900.nc
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop_tol=0.950.nc
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop_tol=0.975.nc
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop_tol=0.990.nc
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+D  final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+MD final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+MD final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+MD final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+MD final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+MD final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+MD final_result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/time_log.txt
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+D  final_result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+D  final_result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/all/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/all/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/all/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/all/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/all/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/all/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/all/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/all/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_early_stop.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_chinese_iter_max.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_early_stop.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_cost_iter_max.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_early_stop.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_french_iter_max.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_early_stop.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_indian_iter_max.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_early_stop.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_japanese_iter_max.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_early_stop.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_korean_iter_max.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_early_stop.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_lebanese_iter_max.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_early_stop.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_log_dist_iter_max.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_early_stop.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_mexican_iter_max.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_early_stop.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_joint_beta_rating_iter_max.pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D final_result/all/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop_tol=0.800.csv
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop_tol=0.850.csv
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop_tol=0.900.csv
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop_tol=0.950.csv
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop_tol=0.800.nc
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop_tol=0.850.nc
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop_tol=0.900.nc
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop_tol=0.950.nc
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/time_log.txt
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D result/SA/J100_P10_N20k_I0C0M0_D5+6_SIM30/time_log.txt
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D result/SA/J100_P10_N50k_I0C0M0_D5+6_SIM30/time_log.txt
+ M result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+ D result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+ M result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ M result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ M result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ M result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ M result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ M result/SA/J200_P10_N10k_I0C0M0_D5+6_SIM30/time_log.txt
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D result/SA/J200_P10_N20k_I0C0M0_D5+6_SIM30/time_log.txt
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D result/SA/J200_P10_N50k_I0C0M0_D5+6_SIM30/time_log.txt
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D result/SA/J500_P10_N10k_I0C0M0_D5+6_SIM30/time_log.txt
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D result/SA/J500_P10_N20k_I0C0M0_D5+6_SIM30/time_log.txt
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/GP_fitness_trajectory_5+6(30).pdf
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_early_stop.csv
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_summary_iter_max.csv
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_trace_early_stop.nc
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MCMC_trace_iter_max.nc
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+ D result/SA/J500_P10_N50k_I0C0M0_D5+6_SIM30/time_log.txt
+ M run_bolfi_canonical_v2.py
+?? old_result/
+?? output/
+?? result/SA/weird_J100_P10_N10k_I0C0M0_D5+6_SIM30_weird/
+?? result/SA_old/
+?? run_batch_cluster.py
+?? run_cluster.sh
+?? run_cluster_mcmc.sh
+?? run_cluster_mcmc_only_array.sh
+?? run_cluster_mcmc_only_j100_n10k.sh
+?? run_cluster_sa_early_stop_array.sh
+?? run_cluster_sa_early_stop_highmem_retry.sh
+Node: jst142
+CPUs: 72
+               total        used        free      shared  buff/cache   available
+Mem:           503Gi        12Gi       491Gi       442Mi       2.0Gi       490Gi
+Swap:          1.0Gi       576Mi       447Mi
+===========================
+
+Running BOLFI for P=10, J=100, N=10000...
+Training seed: 42
+Loading data for J100_P10_N10k_I0C0M0...
+Generating Attribute Matrix...
+Simulator: SA/MTM  (mtm_m=5, mh_steps init=30, warm/stage=(20, 10), carry=True, cold_bo_iters=1)
+
+Starting BOLFI Estimation on cpu...
+Using Identity matrix for global_sd (Stage-1 focus discrepancy as per notebook)...
+Initializing GP...
+The initial value for Gaussian Process training has been done successfully. Check the initial value by attribute train_X_int and its discrepancy value by train_Y_int.
+All train data has been saved with defalt name:,/home/preto/TooManyAlternativesToHandle/TUBOLFI/result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_X(5+6).csv and /home/preto/TooManyAlternativesToHandle/TUBOLFI/result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_INITIAL_train_Y(5+6).csv.
+Training BOLFI...
+[EARLY-STOP @ iter 450] Best value for stage 1:
+| [Predicted] tensor([[1.1803]], grad_fn=<UnsqueezeBackward0>)
+Best acquired point:[0.625, -0.29, -0.484, 1.528, 1.847, 1.306, 1.41, 1.673, 1.687, 1.303]	
+Iteration:500 Stage2,  Best value: -2.79e+00, TR length: 1.60e+00, count stop: 0
+best point ever: tensor([ 0.6980, -0.3520, -0.5170,  1.5000,  1.8490,  1.3170,  1.4320,  1.5790,
+         1.7480,  1.2290])
+New parameter point:[0.8451921176165342, -0.6679888736903665, 0.2935406550688531, -2.19015702791512, 0.7406304962933064, 0.9286400377750397, -1.8222429044544697, -0.136188805103302, 0.975007988512516, -2.636945581063628]	
+neg-discrepancy:[Real]-4.36324| [Predicted] -4.90321
+Iteration:502 Stage2,  Best value: -2.79e+00, TR length: 8.00e-01, count stop: 0
+best point ever: tensor([ 0.6980, -0.3520, -0.5170,  1.5000,  1.8490,  1.3170,  1.4320,  1.5790,
+         1.7480,  1.2290])
+New parameter point:[-1.3186273947358131, 0.8804600425064564, -1.0330378655344248, -2.17631739936769, -0.11754983606096392, 1.6519602667540312, -0.08015782199800014, -1.7035564742982388, 1.8150752820074558, 1.8169414512813091]	
+neg-discrepancy:[Real]-6.26853| [Predicted] -5.68046
+Iteration:1000 Stage2,  Best value: -9.56e-01, TR length: 2.50e-02, count stop: 0
+best point ever: tensor([ 0.7635, -0.3999, -0.5771,  0.9859,  1.4243,  0.9518,  1.0315,  0.9862,
+         1.4215,  0.9739])
+New parameter point:[0.7397103326450347, -0.39797992739873056, -0.5786921150998712, 0.945277670272084, 1.4157927214458619, 0.9094145639516431, 1.03372438514063, 0.9639239951489502, 1.4675376967208669, 0.9409608638106413]	
+neg-discrepancy:[Real]-1.24038| [Predicted] -1.28373
+Iteration:1002 Stage2,  Best value: -9.56e-01, TR length: 1.25e-02, count stop: 0
+best point ever: tensor([ 0.7635, -0.3999, -0.5771,  0.9859,  1.4243,  0.9518,  1.0315,  0.9862,
+         1.4215,  0.9739])
+New parameter point:[0.7206324481584128, -0.3971832390972416, -0.5904652670391406, 0.9855748205477823, 1.424993888051599, 0.9228091168107095, 1.0740324832951638, 1.0397678290470065, 1.3892814388376733, 1.0276598112286557]	
+neg-discrepancy:[Real]-1.45298| [Predicted] -1.40215
+[EARLY-STOP @ iter 1500] Best value for stage 2:
+| [Predicted] tensor([[-1.0474]], grad_fn=<UnsqueezeBackward0>)
+Best acquired point:[0.749, -0.402, -0.587, 0.908, 1.374, 0.923, 1.049, 0.977, 1.403, 0.922]	
+The BO process has been finished.:)
+
+Training completed in 2246.4 seconds.
+                 0            1  ...            8            9
+count  1500.000000  1500.000000  ...  1500.000000  1500.000000
+mean      0.640577    -0.358838  ...     1.190739     0.829890
+std       0.868763     0.608638  ...     1.008516     0.983528
+min      -2.944000    -2.947000  ...    -2.944000    -2.985000
+25%       0.580000    -0.425000  ...     1.097250     0.753000
+50%       0.743000    -0.400000  ...     1.455500     1.022000
+75%       0.845500    -0.292000  ...     1.686000     1.276500
+max       2.978000     2.929000  ...     2.981000     2.999000
+
+[8 rows x 10 columns]
+                 0            1
+count  1500.000000  1500.000000
+mean     -0.905378    -3.528184
+std       6.170864     1.506129
+min     -51.016954    -6.496696
+25%      -0.091417    -4.618535
+50%       1.026256    -3.666067
+75%       1.077011    -2.060991
+max       1.183091    -0.544295
+Peak memory usage: 33.82 MB
+GP fitness trajectory has been generated.
+All train data has been saved with defalt name:,/home/preto/TooManyAlternativesToHandle/TUBOLFI/result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_X(5+6).csv and /home/preto/TooManyAlternativesToHandle/TUBOLFI/result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_FINAL_train_Y(5+6).csv.
+The training results summary has been saved at /home/preto/TooManyAlternativesToHandle/TUBOLFI/result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/bolfi_training_results_summary(5+6).pkl
+The time cost of each iteration and the time cost of storing data have been plotted and saved at /home/preto/TooManyAlternativesToHandle/TUBOLFI/result/SA/J100_P10_N10k_I0C0M0_D5+6_SIM30/MLBA_timecost_5+6(30).pdf
+SA running best-match to observed choices: 0.1175
+SA last-call MH acceptance rate: 0.6278
+The true parameter is: tensor([ 0.7500, -0.4000, -0.6000,  0.8300,  1.2500,  0.7500,  1.0000,  0.9500,
+         1.3000,  0.9000])
+The best train_X is: tensor([ 0.7490, -0.4020, -0.5870,  0.9080,  1.3740,  0.9230,  1.0490,  0.9770,
+         1.4030,  0.9220])
+Retrieving GP for J100_P10_N10k_I0C0M0 (D5+6), interacted_attributes_only=False...
+Generating Attribute Matrix...
+Retrieving GP for J100_P10_N10k_I0C0M0 (D5+6), interacted_attributes_only=False...
+Generating Attribute Matrix...
+	Command being timed: "python -u run_bolfi_canonical_v2.py --J 100 --N 10000 --P 10 --simulator_type SA --convergence_type fixed --seed 42"
+	User time (seconds): 53754.17
+	System time (seconds): 2934.72
+	Percent of CPU this job got: 2430%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 38:52.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8081368
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 268
+	Minor (reclaiming a frame) page faults: 75042442
+	Voluntary context switches: 71736844
+	Involuntary context switches: 1826020
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

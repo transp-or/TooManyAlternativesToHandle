@@ -1,0 +1,17 @@
+P=10, J=100, N=10000, seed=16
+simulator=SA, mh_steps=30, mh_steps_warm=20,10, sa_mtm_m=5
+train_gp                                         2460.21 s  (  41.00 min)
+   initial points, set-up, final GP fit            40.57 s  (   0.68 min)
+   BO loop, 725 iterations, 50 to 1500 points    2376.31 s  (  39.61 min)
+      stage 1, to 724 points                      942.74 s  (  15.71 min)
+      iteration of the stage switch                 3.56 s  (   0.06 min)
+      stage 2, to the early stop at 1450 points  1312.29 s  (  21.87 min)
+      after the early stop, to 1500 points        117.72 s  (   1.96 min)
+   data loading, saving and plots                  43.33 s  (   0.72 min)
+   BO loop up to the early stop (1450 points)    2258.58 s  (  37.64 min)
+gp_retrive_early_stop                               6.64 s  (   0.11 min)
+MCMC_early_stop                                     0.00 s  (   0.00 min)
+gp_retrive_iter_max                                 7.32 s  (   0.12 min)
+MCMC_iter_max                                       0.00 s  (   0.00 min)
+total                                            2474.17 s  (  41.24 min)
+utility evaluations                             35,880,600,000  (35,100,600,000 for a run ending at the early stop)
